@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "Alta Roma Manrope";
+  src: url("./manrope-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --blue: #151a4c;
+  --paper: #fafaf4;
+  background: var(--blue);
+  color: var(--paper);
+  font-family: system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 1px solid var(--paper); outline-offset: 7px; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(85px, 24svh, 325px) 18px max(16px, env(safe-area-inset-bottom));
+  overflow: clip;
+}
+.card:is([data-state="opened"], [data-state="discarding"]) { padding-top: max(clamp(36px, 6.8svh, 95px), env(safe-area-inset-top)); }
+.card:is([data-state="opened"], [data-state="discarding"]) .brand { width: clamp(158px, 11.6vw, 286px); }
+.card[data-touch-field] { touch-action: pinch-zoom; }
+
+.brand {
+  width: clamp(270px, 23vw, 430px);
+  height: auto;
+  z-index: 1;
+}
+
+.closed { width: 100%; display: grid; place-items: center; }
+.open-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0 0 12px;
+  max-width: 100%;
+}
+.cracker-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(94vw, 880px, 94svh);
+  max-width: 100%;
+  aspect-ratio: 1.94;
+  margin-top: clamp(-33px, -2.7svh, 0px);
+}
+.cracker { width: 77%; height: auto; transform: rotate(-24deg); }
+.toon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cracker-stage.rendered .cracker, .wing.rendered .half { visibility: hidden; }
+
+.open-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.25vw, 22px);
+  min-height: 44px;
+}
+.open-label { width: calc(clamp(166px, 17vw, 290px) * .92); height: auto; }
+.arrow { width: clamp(19px, 2vw, 31px); flex: none; stroke: var(--paper); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.cracker-stage, .open-caption, .arrow { transition: transform 390ms cubic-bezier(.2,.8,.2,1); }
+.card[data-state="arriving"] :is(.cracker-stage, .open-caption) { transition: none; }
+@media (hover: hover) {
+  .card[data-state="closed"] .open-button:hover .cracker-stage { transform: scale(1.055); }
+  .card[data-state="closed"] .open-button:hover .open-caption { transform: scale(1.075); }
+  .open-button:hover .arrow-left { transform: translateX(-6px); }
+  .open-button:hover .arrow-right { transform: translateX(6px); }
+}
+.open-button:focus-visible .open-caption, .card[data-state="pulling"] .open-caption { transform: scale(1.075); }
+.card[data-state="pulling"] .arrow-left { transform: translateX(-9px); }
+.card[data-state="pulling"] .arrow-right { transform: translateX(9px); }
+
+.opened { width: min(100%, 1640px); display: grid; justify-items: center; }
+.spread {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(51%, 800px) minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(29px, 7.1svh, 98px);
+  margin-bottom: clamp(12px, 3svh, 40px);
+}
+.greeting { position: relative; z-index: 1; display: grid; justify-items: center; }
+.greeting h1 { width: min(96%, 34.5vw, 800px); margin: 0 0 clamp(18px, 3.8svh, 46px); outline: none; }
+.greeting h1 img, .wish-original { width: 100%; height: auto; }
+.year { display: block; width: min(75%, 55svh, 596px); aspect-ratio: 173 / 110; overflow: visible; }
+.year-reflection { animation: year-reflection 6.4s -1.65s infinite linear; }
+@keyframes year-reflection {
+  from { transform: translateX(-122.83px); }
+  78%, to { transform: translateX(183.38px); }
+}
+
+.wish { width: min(68%, 43svh, 495px); margin-top: clamp(13px, 3.4svh, 43px); }
+.wish-copy {
+  margin: 0;
+  min-height: 2.48em;
+  display: grid;
+  place-items: center;
+  font: 500 clamp(15px, 2.08svh, 24px) / 1.24 "Alta Roma Manrope", system-ui, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.wing { position: relative; min-width: 0; align-self: stretch; }
+.wing-left { translate: 22% 22%; }
+.wing-right { translate: -20% -14%; }
+.half { position: absolute; inset: 0; margin: auto; width: 95%; height: auto; }
+
+.repeat {
+  position: relative;
+  z-index: 4;
+  background: var(--blue);
+  border: 1px solid #ffffff36;
+  border-radius: 30px;
+  min-height: 48px;
+  margin-top: clamp(12px, 3.2svh, 34px);
+  padding: 10px 24px;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+}
+.repeat:hover { border-color: var(--paper); }
+.confetti, .flash { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.confetti { z-index: 3; }
+.flash { z-index: 6; }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .card { padding-top: max(clamp(65px, 21svh, 175px), env(safe-area-inset-top)); }
+  .card:is([data-state="opened"], [data-state="discarding"]) { padding-top: max(clamp(24px, 5.1svh, 50px), env(safe-area-inset-top)); }
+  .brand { width: clamp(188px, 58vw, 260px); }
+  .card:is([data-state="opened"], [data-state="discarding"]) .brand { width: clamp(117px, 36vw, 158px); }
+  .cracker-stage { width: min(92vw, 480px, 104svh); aspect-ratio: 1.60; margin-top: -1.5svh; }
+  .open-label { width: calc(clamp(160px, 50vw, 225px) * .92); }
+  .spread {
+    width: min(100%, 470px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "center center" "left right";
+    margin-top: clamp(22px, 5.1svh, 47px);
+    margin-bottom: clamp(8px, 2svh, 18px);
+  }
+  .greeting { grid-area: center; width: 100%; }
+  .greeting h1 { width: min(96%, 56svh); margin-bottom: clamp(14px, 3svh, 26px); }
+  .year { width: min(80%, 41svh); }
+  .wish { width: min(83%, 43svh); margin-top: clamp(12px, 2.6svh, 28px); }
+  .wish-copy { font-size: clamp(13px, 1.95svh, 17px); }
+  .wing { height: clamp(104px, 17.5svh, 174px); }
+  .wing-left { grid-area: left; translate: 0 7%; }
+  .wing-right { grid-area: right; translate: 0 -7%; }
+}
+
+@media (orientation: landscape) and (max-height: 535px) {
+  .card { padding-top: max(10svh, env(safe-area-inset-top)); padding-bottom: 10px; }
+  .card:is([data-state="opened"], [data-state="discarding"]) { padding-top: max(4.5svh, env(safe-area-inset-top)); }
+  .brand { width: min(29vw, 53svh, 215px); }
+  .card:is([data-state="opened"], [data-state="discarding"]) .brand { width: min(21vw, 35svh, 147px); }
+  .cracker-stage { width: min(62vw, 108svh); margin-top: -3svh; }
+  .open-label { width: calc(166px * .92); }
+  .spread { margin-block: clamp(10px, 4.2svh, 21px) 8px; }
+  .greeting h1 { width: min(93%, 78svh); margin-bottom: 9px; }
+  .year { width: min(68%, 49svh); }
+  .wish { width: min(69%, 52svh); margin-top: 9px; }
+  .wish-copy { font-size: clamp(12px, 3.05svh, 15px); }
+}
+
+@media (max-height: 640px) {
+  .repeat { margin-top: clamp(5px, 1.3svh, 11px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-reflection { animation: none; }
+  .cracker-stage, .open-caption, .arrow { transition: none; }
+}
